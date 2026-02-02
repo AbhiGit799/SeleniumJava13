@@ -1,0 +1,31 @@
+System.out::println  a method reference in Java that refers to the println method of the System.out object, which is an instance of PrintStream.
+
+When you use System.out::println, you are creating a reference to the println method that can be used in contexts
+where a functional interface is expected, such as in lambda expressions or streams.
+
+Here is an example of how to use System.out::println in a Java program:
+
+```java
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+public class MethodReferenceExample {
+    public static void main(String[] args) {
+        List<String> messages = Arrays.asList("Hello", "World", "This", "Is", "Java");
+
+        // Using a lambda expression
+        messages.forEach(message -> System.out.println(message));
+
+        // Using method reference
+        messages.forEach(System.out::println);
+    }
+}
+```
+
+In this example, we have a list of messages, and we use the forEach method to print each message to the console.
+The first approach uses a lambda expression, while the second approach uses the method reference
+System.out::println to achieve the same result in a more concise way.
+
+
+
+

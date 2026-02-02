@@ -1,0 +1,69 @@
+In Java Streams, peek() is an intermediate operation used mainly for debugging—it lets you perform a side-effect (like printing)
+on each element as it flows through the stream, without modifying the elements themselves.
+Importantly, it only executes when a terminal operation (like collect(), forEach(), count()) is invoked.
+
+🔎 Key Details About peek()
+Definition:
+Stream<T> peek(Consumer<? super T> action)
+Takes a Consumer (e.g., System.out::println)
+Returns a new stream with the same elements, but applies the action as elements are consumed.
+
+Intermediate Operation:
+Does not trigger execution by itself.
+Requires a terminal operation to actually run.
+
+Purpose:
+Primarily for debugging or logging.
+Lets you "peek" at elements in the pipeline without altering them.
+
+==========================================================================================
+
+🔑 Key Concepts of Java Streams
+Definition: A stream is a sequence of elements supporting aggregate operations.
+Source: Streams can be created from collections, arrays, or I/O channels.
+Nature: They don’t store data; they carry values from a source through a pipeline of operations.
+Functional Style: Streams use lambda expressions and method references for concise code.
+
+
+⚙️ Stream Operations
+=========================
+Streams are divided into two types of operations:
+
+1. Intermediate Operations (return a new stream)
+filter() → Selects elements based on a condition.
+map() → Transforms elements (e.g., object → property).
+distinct() → Removes duplicates.
+sorted() → Sorts elements.
+limit() / skip() → Truncates or skips elements.
+
+2. Terminal Operations (produce a result)
+forEach() → Iterates over elements.
+collect() → Converts stream into a collection (e.g., List, Set).
+reduce() → Aggregates elements into a single value.
+count() → Returns the number of elements.
+anyMatch(), allMatch(), noneMatch() → Boolean checks.
+
+
+⚡ Features of Streams
+Lazy evaluation: Intermediate operations are executed only when a terminal operation is invoked.
+Parallelism: Streams can run in parallel (parallelStream()), improving performance for large datasets.
+No side-effects: Encourages immutability and functional programming practices.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
